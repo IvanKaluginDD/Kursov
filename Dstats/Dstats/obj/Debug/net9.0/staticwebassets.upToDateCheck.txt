@@ -1,0 +1,6 @@
+wwwroot\index.html
+wwwroot\style.css
+wwwroot\app.js
+C:\Users\Иван\Desktop\Labs\Dstats\Dstats\Dstats\wwwroot\index.html
+C:\Users\Иван\Desktop\Labs\Dstats\Dstats\Dstats\wwwroot\style.css
+C:\Users\Иван\Desktop\Labs\Dstats\Dstats\Dstats\wwwroot\app.js

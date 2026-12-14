@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Д-Статс | Аналитика Dota 2</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div id="auth-screen" class="card auth-box">
+        <h2>Д-Статс | Вход в систему</h2>
+        <input type="text" id="login-input" placeholder="Логин">
+        <input type="password" id="password-input" placeholder="Пароль">
+        <p id="auth-error" class="error"></p>
+        <div class="btn-group">
+            <button onclick="login()">Войти</button>
+            <button class="secondary" onclick="register()">Регистрация</button>
+            <button class="guest" onclick="enterAsGuest()">Войти как гость</button>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="container hidden">
+
+        <div class="card header-bar">
+            <div><strong>Д-Статс</strong> | Аналитика Dota 2</div>
+            <div>
+                Профиль: <strong id="profile-name">Не привязан</strong> (Ранг: <span id="profile-rank">-</span>)
+                <button class="link-btn" onclick="bindProfile()">[Сменить]</button>
+                <button class="logout-btn" onclick="logout()">Выход</button>
+            </div>
+        </div>
+
+        <div class="card filter-bar">
+            <select id="filter-hero">
+                <option value="">Герой: Все</option>
+            </select>
+            <select id="filter-outcome">
+                <option value="">Исход: Все</option>
+                <option value="true">Победа</option>
+                <option value="false">Поражение</option>
+            </select>
+            <select id="filter-sort">
+                <option value="match_desc">Сначала новые</option>
+                <option value="match_asc">Сначала старые</option>
+                <option value="gpm_desc">GPM (убыв.)</option>
+                <option value="gpm_asc">GPM (возр.)</option>
+                <option value="kills_desc">Убийства (убыв.)</option>
+                <option value="kills_asc">Убийства (возр.)</option>
+            </select>
+            <button class="primary-btn" onclick="loadDashboard()">Применить</button>
+            <button class="secondary" onclick="resetFilters()">Сбросить</button>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="card kpi-card">
+                <span class="kpi-title">Процент побед (Winrate)</span>
+                <strong id="kpi-winrate" class="kpi-value">0%</strong>
+            </div>
+            <div class="card kpi-card">
+                <span class="kpi-title">Всего матчей</span>
+                <strong id="kpi-total" class="kpi-value">0</strong>
+            </div>
+            <div class="card kpi-card">
+                <span class="kpi-title">Средний K / D / A</span>
+                <strong id="kpi-kda" class="kpi-value">0 / 0 / 0</strong>
+            </div>
+            <div class="card kpi-card">
+                <span class="kpi-title">Средний GPM / XPM</span>
+                <strong id="kpi-gpm" class="kpi-value">0 / 0</strong>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Интерактивная визуализация прогресса (Динамика GPM и XPM)</h3>
+            <canvas id="progressChart" height="90"></canvas>
+        </div>
+
+        <div class="card">
+            <h3>История матчей</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Match ID</th>
+                        <th>Герой</th>
+                        <th>K / D / A</th>
+                        <th>GPM / XPM</th>
+                        <th>Результат</th>
+                        <th id="admin-col-header" class="hidden">Управление</th>
+                    </tr>
+                </thead>
+                <tbody id="matches-body"></tbody>
+            </table>
+        </div>
+
+        <div id="admin-panel" class="card hidden">
+            <h3>Панель администратора — Управление пользователями</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Логин</th>
+                        <th>Роль</th>
+                        <th>Дата регистрации</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-users-body"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
